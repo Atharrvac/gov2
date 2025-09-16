@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { supabase } from '../../utils/supabaseClient';
 import Button from '../../components/ui/Button';
-
 import { getDashboardPathByRole } from '../../utils/roleRouting';
 
 export default function Login() {
@@ -12,8 +11,6 @@ export default function Login() {
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
-
-  const next = null;
 
   const onSubmit = async (e) => {
     e.preventDefault();
@@ -31,23 +28,110 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background px-4">
-      <div className="w-full max-w-md bg-card border border-border rounded-lg p-6 space-y-4">
-        <h1 className="text-2xl font-bold text-foreground">Sign in</h1>
-        {error && <div className="text-sm text-error bg-error/10 border border-error/20 rounded p-2">{error}</div>}
-        <form onSubmit={onSubmit} className="space-y-4">
-          <div>
-            <label className="block text-sm text-muted-foreground mb-1">Email</label>
-            <input type="email" className="w-full border border-border rounded px-3 py-2 bg-background" value={email} onChange={(e) => setEmail(e.target.value)} required />
+    <div className="min-h-screen flex flex-col bg-gray-50">
+      {/* Header with National Emblem and Title */}
+      <header className="bg-white shadow-md">
+        <div className="container mx-auto px-4 py-3 flex items-center justify-between">
+          <div className="flex items-center space-x-2">
+            <img 
+              src="https://www.india.gov.in/sites/upload_files/npi/theme/images/emblem.png" 
+              alt="National Emblem" 
+              className="h-16 w-auto"
+            />
+            <div>
+              <h1 className="text-xl font-bold text-gray-800">भारत सरकार</h1>
+              <h2 className="text-lg font-semibold text-orange-600">Government of India</h2>
+              <h3 className="text-md font-medium text-gray-700">Ministry of Tribal Affairs</h3>
+            </div>
           </div>
-          <div>
-            <label className="block text-sm text-muted-foreground mb-1">Password</label>
-            <input type="password" className="w-full border border-border rounded px-3 py-2 bg-background" value={password} onChange={(e) => setPassword(e.target.value)} required />
+        </div>
+      </header>
+
+      {/* Main Content */}
+      <main className="flex-grow flex items-center justify-center p-4">
+        <div className="w-full max-w-md bg-white rounded-lg shadow-lg overflow-hidden border border-orange-100">
+          {/* Orange Header */}
+          <div className="bg-orange-600 text-white py-3 px-6">
+            <h2 className="text-xl font-semibold">Login to Your Account</h2>
+            <p className="text-sm text-orange-100">Access the Tribal Affairs Management System</p>
           </div>
-          <Button type="submit" className="w-full" disabled={loading}>{loading ? 'Signing in…' : 'Sign in'}</Button>
-        </form>
-        <p className="text-sm text-muted-foreground">No account? <Link to="/auth/signup" className="text-primary underline">Create one</Link></p>
-      </div>
+          
+          {/* Form Section */}
+          <div className="p-6">
+            {error && (
+              <div className="mb-4 p-3 bg-red-100 border-l-4 border-red-500 text-red-700">
+                <p className="text-sm">{error}</p>
+              </div>
+            )}
+            
+            <form onSubmit={onSubmit} className="space-y-5">
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">
+                  Email <span className="text-red-500">*</span>
+                </label>
+                <input
+                  type="email"
+                  className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-orange-500 focus:border-orange-500"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                  placeholder="Enter your email address"
+                />
+              </div>
+              
+              <div>
+                <div className="flex justify-between items-center mb-1">
+                  <label className="block text-sm font-medium text-gray-700">
+                    Password <span className="text-red-500">*</span>
+                  </label>
+                  <Link to="/forgot-password" className="text-xs text-orange-600 hover:underline">
+                    Forgot Password?
+                  </Link>
+                </div>
+                <input
+                  type="password"
+                  className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-orange-500 focus:border-orange-500"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                  placeholder="Enter your password"
+                />
+              </div>
+              
+              <button
+                type="submit"
+                disabled={loading}
+                className={`w-full py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-orange-600 hover:bg-orange-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-orange-500 ${loading ? 'opacity-70 cursor-not-allowed' : ''}`}
+              >
+                {loading ? 'Signing in...' : 'Sign In'}
+              </button>
+              
+              <div className="text-center text-sm text-gray-600">
+                <p>Don't have an account?{' '}
+                  <Link to="/auth/signup" className="font-medium text-orange-600 hover:text-orange-500">
+                    Register here
+                  </Link>
+                </p>
+              </div>
+            </form>
+          </div>
+          
+          {/* Footer */}
+          <div className="bg-gray-50 px-6 py-3 border-t border-gray-200">
+            <p className="text-xs text-center text-gray-500">
+              &copy; {new Date().getFullYear()} Ministry of Tribal Affairs, Government of India. All Rights Reserved.
+            </p>
+          </div>
+        </div>
+      </main>
+      
+      {/* National Portal Footer */}
+      <footer className="bg-gray-800 text-white py-4">
+        <div className="container mx-auto px-4 text-center text-sm">
+          <p>National Portal of India | Content Owned and Maintained by Ministry of Tribal Affairs</p>
+          <p className="mt-1 text-gray-400">Designed, Developed and Hosted by National Informatics Centre</p>
+        </div>
+      </footer>
     </div>
   );
 }
